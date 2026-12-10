@@ -13,6 +13,7 @@ import io.micronaut.core.naming.conventions.StringConvention;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 public record AnthropicConfiguration(
+    String apiKey,
     String modelName,
     @Bindable(defaultValue = "0.7") Double temperature,
     @Bindable(defaultValue = "8000") int maxOutputTokens,

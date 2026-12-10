@@ -14,6 +14,7 @@ import io.kestra.core.plugins.PluginRegistry;
 import io.kestra.core.services.ExpressionContextService;
 import io.kestra.core.services.InstanceService;
 import io.kestra.core.utils.VersionProvider;
+import io.kestra.webserver.services.ai.anthropic.AnthropicAiService;
 import io.kestra.webserver.services.posthog.PosthogService;
 
 import io.micronaut.context.env.Environment;
@@ -139,6 +140,20 @@ class AiServiceManagerTest {
         AiServiceManager manager = buildManager(List.of(provider));
 
         assertThat(manager.getAiService(type + "-test")).isNotNull();
+    }
+
+    @Test
+    void shouldBuildAnthropicModelsWhenApiKeyIsConfigured() {
+        AiProviderConfiguration provider = new AiProviderConfiguration(
+            "anthropic-test", "Anthropic", "anthropic", true,
+            java.util.Map.of("modelName", "claude-sonnet-5-5", "apiKey", "fake-key")
+        );
+
+        AiServiceInterface service = buildManager(List.of(provider)).getAiService("anthropic-test");
+
+        assertThat(service).isInstanceOf(AnthropicAiService.class);
+        assertThat(((AnthropicAiService) service).chatModel(List.of())).isNotNull();
+        assertThat(service.streamingChatModel(List.of())).isNotNull();
     }
 
     @Test

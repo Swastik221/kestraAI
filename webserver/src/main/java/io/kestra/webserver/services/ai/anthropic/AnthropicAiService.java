@@ -50,6 +50,7 @@ public class AnthropicAiService extends AiService<AnthropicConfiguration> {
         boolean thinking = getAiConfiguration().thinkingEnabled();
         AnthropicChatModel.AnthropicChatModelBuilder builder = AnthropicChatModel.builder()
             .listeners(listeners)
+            .apiKey(getAiConfiguration().apiKey())
             .maxTokens(getAiConfiguration().maxOutputTokens())
             .modelName(getAiConfiguration().modelName())
             // Anthropic requires temperature=1 and no topP/topK when extended thinking is on.
@@ -77,6 +78,7 @@ public class AnthropicAiService extends AiService<AnthropicConfiguration> {
         boolean thinking = getAiConfiguration().thinkingEnabled();
         AnthropicStreamingChatModel.AnthropicStreamingChatModelBuilder builder = AnthropicStreamingChatModel.builder()
             .listeners(listeners)
+            .apiKey(getAiConfiguration().apiKey())
             .maxTokens(getAiConfiguration().maxOutputTokens())
             .modelName(getAiConfiguration().modelName())
             // Anthropic requires temperature=1 and no topP/topK when extended thinking is on.
